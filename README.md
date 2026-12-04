@@ -1,99 +1,57 @@
-# Hi, I'm Prakriti Jain 👋
+<div align="center">
+  <img src="profile/hero.svg" width="100%" alt="Prakriti Jain — AI Engineering and Software Development" />
+  <br/>
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&pause=900&color=55DDFF&center=true&vCenter=true&width=650&lines=AI+Engineering+%2F+Software+Development;Building+intelligent+products;Learning+by+building+and+shipping" alt="Animated introduction" />
+</div>
 
-### Software Developer | Python & Full Stack Development
+<p align="center">
+  <a href="https://github.com/prakriti-02"><img src="https://img.shields.io/badge/GitHub-prakriti--02-111827?style=for-the-badge&logo=github&logoColor=white" /></a>
+  <a href="https://leetcode.com/u/Prakriti_jain02/"><img src="https://img.shields.io/badge/LeetCode-Profile-111827?style=for-the-badge&logo=leetcode&logoColor=yellow" /></a>
+</p>
 
-I'm a B.Tech Artificial Intelligence student and aspiring Software Developer with hands-on experience in full-stack development and applied AI.
+<img src="profile/terminal.svg" width="100%" alt="Terminal introduction" />
 
-I build **AI-powered applications, full-stack web platforms, and machine learning solutions** using Python, React, FastAPI and modern developer tools.
+## 01 / ENGINEERING DOMAINS
 
----
+| AI & Machine Learning | Backend & Full Stack | Engineering |
+|:--|:--|:--|
+| Python · ML · Computer Vision | FastAPI · React · Node.js · REST APIs | C++ · DSA · Git · Docker · SQL |
 
-## 🚀 About Me
+## 02 / TECHNOLOGY ORBIT
 
-- 🎓 B.Tech — Artificial Intelligence, ML & Deep Learning
-- 💻 Focused on Software Development & Full Stack Development
-- 🤖 Interested in AI/ML and Generative AI
-- 🔨 Building practical AI-powered applications
-- 🧩 Practicing Data Structures & Algorithms
-- 📚 Currently improving DSA, backend development and cloud skills
-- 💼 Open to Software Development & AI opportunities
+<div align="center">
+  <img src="profile/orbit.svg" width="100%" alt="Technology orbit illustration" />
+</div>
 
----
+## 03 / SELECTED BUILDS
 
-## 🛠️ Tech Stack
+| Project | Focus |
+|:--|:--|
+| **AI-Powered Code Review SaaS** | AI-assisted code analysis and developer workflow |
+| **MentorMesh** | FastAPI-based mentor matching, recommendations and learning roadmaps |
+| **DOODLR** | Real-time multiplayer drawing and guessing experience |
+| **YOLOv8 Object Detection** | Computer vision object-detection workflow |
+| **E-Waste Classification** | Machine-learning classification project |
+| **AI Risk Manager** | Risk assessment prototype built with Streamlit |
+| **Nexus E-Services Hub** | Full-stack digital services platform |
 
-### Languages
-`Python` `C++` `Java` `JavaScript`
+## 04 / GITHUB TELEMETRY
 
-### Frontend
-`React.js` `HTML` `CSS` `Tailwind CSS` `Vite`
+<div align="center">
+  <img height="165" src="https://github-readme-stats.vercel.app/api?username=prakriti-02&show_icons=true&hide_border=true&bg_color=0b1022&title_color=55ddff&text_color=d6dcff&icon_color=a16cff&rank_icon=github" />
+  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=prakriti-02&layout=compact&hide_border=true&bg_color=0b1022&title_color=55ddff&text_color=d6dcff" />
+  <br/>
+  <img src="https://streak-stats.demolab.com?user=prakriti-02&hide_border=true&background=0b1022&ring=55ddff&fire=a16cff&currStreakLabel=55ddff&sideLabels=d6dcff&dates=8b96bd" />
+</div>
 
-### Backend
-`FastAPI` `Node.js` `Express.js` `Django`
+## 05 / CURRENTLY EXPLORING
 
-### Databases & APIs
-`MongoDB` `MySQL` `REST APIs` `Pydantic`
-
-### AI / Machine Learning
-`Scikit-learn` `TensorFlow` `YOLO` `Pandas` `NumPy` `Matplotlib` `Seaborn` `Gemini API`
-
-### Tools
-`Git` `GitHub` `Linux` `Postman` `Jupyter Notebook` `VS Code` `Docker` `Power BI`
-
----
-
-## 🚀 Featured Projects
-
-### 🤖 AI-Powered Code Review SaaS
-Full-stack SaaS application that provides AI-generated code reviews for bugs, code quality and optimization.
-
-**Tech:** Python • FastAPI • React • Tailwind CSS • MongoDB • Gemini API
-
-### 👁️ Real-Time Object Detection — YOLOv8
-Real-time object detection system using YOLOv8 and OpenCV for image and video processing.
-
-**Tech:** Python • YOLOv8 • OpenCV • TensorFlow
-
-### ♻️ E-Waste Classification
-Machine learning model for classifying electronic-waste categories using supervised learning techniques.
-
-**Tech:** Python • Scikit-learn • Pandas • NumPy • Matplotlib • Seaborn
-
-### 🛡️ AI Risk Manager
-AI-based risk assessment application developed as a practical project.
-
-### 💻 Nexus E-Services Hub
-Full-stack web project focused on delivering digital services through a web platform.
+- Strengthening problem-solving with C++ and DSA.
+- Building practical AI-powered applications.
+- Improving backend engineering and deployment skills.
 
 ---
 
-## 💡 What I'm Currently Working On
-
-- 📌 Strengthening DSA with C++
-- ⚙️ Building full-stack applications
-- 🤖 Exploring AI/ML & Generative AI
-- ☁️ Learning cloud deployment
-- 🚀 Preparing for Software Developer opportunities
-
----
-
-## 📊 Areas of Interest
-
-`Software Development`  
-`Full Stack Development`  
-`Artificial Intelligence`  
-`Machine Learning`  
-`Generative AI`  
-`Backend Development`
-
----
-
-## 🤝 Let's Connect
-
-- 💼 LinkedIn
-- 🧑‍💻 LeetCode
-- 📧 Email
-
----
-
-⭐ Thanks for visiting my profile!
+<div align="center">
+  <sub>Designed with curiosity · Built with code · Improved one commit at a time</sub>
+</div>
