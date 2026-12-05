@@ -124,10 +124,29 @@ body.alt-world .portrait-note{color:#c2d2eb}
 .project:hover .project-arrow{background:#c49a61;color:#17161a;transform:rotate(45deg)}
 @media(max-width:520px){.door-card .door-shape{width:62%;height:68%;top:32px}}
 
+
+/* Immersive interior revealed as the two door leaves swing open */
+#portal-transition{perspective:1500px;overflow:hidden;background:#080c14}
+.portal-core{position:absolute;inset:0;z-index:1;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#334e73 0%,#172337 34%,#080c14 78%);opacity:0;transform:scale(.76);transition:opacity .55s .18s,transform 1.05s cubic-bezier(.2,.75,.2,1)}
+#portal-transition.active .portal-core{opacity:1;transform:scale(1)}
+.portal-room-arch{position:relative;width:min(34vw,320px);height:min(62vh,480px);min-width:210px;min-height:290px;border:2px solid #d6b77d;border-bottom:0;border-radius:180px 180px 0 0;box-shadow:0 0 22px #d9b87988,inset 0 0 38px #a9c9ff33,0 0 130px #6d9ed455;display:grid;place-items:center;animation:portalArchPulse 2.8s ease-in-out infinite alternate}
+.portal-room-arch:before{content:"";position:absolute;inset:15px 15px 0;border:1px solid #c5d5ee88;border-bottom:0;border-radius:160px 160px 0 0}
+.portal-room-light{width:60%;height:72%;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 50% 40%,#fff8dc 0%,#a8c9ff88 28%,#4b77b877 55%,transparent 73%);filter:blur(5px);animation:portalLight 2.5s ease-in-out infinite alternate}
+.portal-room-floor{position:absolute;left:-10%;right:-10%;bottom:-20%;height:45%;background:repeating-linear-gradient(90deg,transparent 0 9%,#a7c6f022 9.2% 9.4%),repeating-linear-gradient(0deg,transparent 0 19%,#a7c6f022 19.2% 19.5%);transform:perspective(300px) rotateX(63deg);transform-origin:top center;mask-image:linear-gradient(transparent,#000)}
+.portal-room-stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 18% 24%,#fff9,transparent),radial-gradient(1px 1px at 73% 17%,#fff9,transparent),radial-gradient(2px 2px at 84% 61%,#fff8,transparent),radial-gradient(1px 1px at 32% 72%,#fff8,transparent);opacity:.8}
+.portal-half{z-index:2;backface-visibility:hidden;box-shadow:inset 0 0 55px #0009}
+.portal-half:before{content:"";position:absolute;inset:22px;border:1px solid #d5b78066;border-radius:140px 140px 0 0}
+.portal-half.left{background:linear-gradient(100deg,#101827,#263954 65%,#0b101a)}
+.portal-half.right{background:linear-gradient(260deg,#101827,#263954 65%,#0b101a)}
+@keyframes portalArchPulse{from{filter:brightness(.75)}to{filter:brightness(1.35)}}
+@keyframes portalLight{from{transform:scale(.82);opacity:.65}to{transform:scale(1.16);opacity:1}}
+@media(max-width:600px){.portal-room-arch{width:66vw;height:52vh;min-width:0;min-height:250px}}
+@media(prefers-reduced-motion:reduce){.portal-room-arch,.portal-room-light{animation:none}}
+
 </style>
 </head>
 <body>
-<div class="grain"></div><div id="portal-transition" aria-hidden="true"><div class="portal-half left"></div><div class="portal-half right"></div><div class="portal-core"><div class="portal-ring ring-a"></div><div class="portal-ring ring-b"></div><div class="portal-orb"></div><div class="portal-caption">Entering another side of my world</div></div></div>
+<div class="grain"></div><div id="portal-transition" aria-hidden="true"><div class="portal-half left"></div><div class="portal-half right"></div><div class="portal-core"><div class="portal-room-stars"></div><div class="portal-room-arch"><div class="portal-room-light"></div></div><div class="portal-room-floor"></div><div class="portal-caption">Entering another side of my world</div></div></div>
 <div id="intro"><div class="intro-inner"><div class="intro-name">Prakriti Jain · Personal Portfolio</div><div class="intro-stack"><div class="intro-pill">Prakriti Jain</div><div class="intro-pill">Software Development</div><div class="intro-pill">Python &amp; Backend Engineering</div><div class="intro-pill">AI / Machine Learning</div><div class="intro-pill">Full Stack Development</div><div class="intro-pill">Creative Technology</div></div><div class="intro-bottom"><div class="counter"><small>Opening up the work</small><span id="count">00</span></div><div class="intro-line"></div></div><div class="mono" style="text-align:right;color:#8f8478;margin-top:14px">Tap anywhere to enter ↗</div></div></div>
 <div id="site">
 <nav class="nav"><a class="brand" href="#top">PRAKRITI<span>.</span>JAIN</a><div class="navlinks"><a href="#about">About</a><a href="#doors">Explore</a><a href="#projects">Projects</a><a href="#experience">Experience</a></div><a class="nav-cta" href="mailto:prakritijain995@gmail.com">Let's talk ↗</a></nav>
