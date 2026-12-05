@@ -27,25 +27,55 @@ footer{padding:20px 8vw;background:#111115;color:#79736d;display:flex;justify-co
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding:125px 7vw 65px}.hero-copy{text-align:center;margin:auto}.eyebrow,.hero-actions,.hero-meta{justify-content:center}.hero-desc{margin-left:auto;margin-right:auto}.portrait-stage{min-height:460px;margin-top:10px}.portrait{height:490px;min-height:0;width:min(340px,85%)}.scroll-cue{left:7vw}.doors-grid{grid-template-columns:repeat(2,1fr)}.door-card{height:300px}.about-grid,.ability-wrap{grid-template-columns:1fr}.projects{grid-template-columns:1fr}.stack-grid{grid-template-columns:repeat(3,1fr)}.section{padding:85px 7vw}.nav{padding:0 7vw}.navlinks{display:none}}
 @media(max-width:520px){.nav{height:60px}.nav-cta{padding:9px 12px}.hero h1{font-size:58px}.notebook{min-width:0;width:100%;font-size:24px;min-height:70px}.portrait-stage{min-height:390px}.portrait{height:420px}.section-head{display:block}.section-intro{margin-top:18px}.doors-grid{gap:10px}.door-card{height:240px;padding:18px 8px}.door-shape{top:40px}.door-label{font-size:8px}.stats{gap:8px}.stat{padding:18px;min-height:110px}.stat b{font-size:34px}.job{grid-template-columns:1fr;gap:10px}.stack-grid{grid-template-columns:repeat(2,1fr)}.contact{padding:80px 7vw}.contact-bottom{display:block}.contact-bottom span{display:block;margin-top:15px}footer{padding:18px 7vw;gap:12px;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Interactive rope + portal transition */
+#rope-control{position:absolute;z-index:8;right:9%;top:0;width:100px;height:245px;display:flex;justify-content:center;touch-action:none;cursor:grab;user-select:none}
+#rope-control:active{cursor:grabbing}
+.rope-line{position:absolute;top:0;width:2px;height:180px;background:linear-gradient(90deg,#8a765e,#e7d7bf,#77634d);box-shadow:0 0 9px #a88a6544}
+.rope-handle{position:absolute;top:168px;width:28px;height:48px;border-radius:14px 14px 9px 9px;background:linear-gradient(90deg,#805d3c,#e4c18b 45%,#745132);box-shadow:0 7px 16px #3b2b1d55;border:1px solid #f0d6aa;display:grid;place-items:center;color:#fff;font:10px var(--mono)}
+.rope-handle:after{content:"";position:absolute;inset:5px 8px;border:1px solid #fff8;border-radius:9px}
+.rope-hint{position:absolute;top:222px;white-space:nowrap;font:8px var(--mono);letter-spacing:.13em;color:#827667}
+body.alt-world{--paper:#10131c;--ink:#f4eee4;--muted:#b7ad9f;background:#10131c;color:#f4eee4}
+body.alt-world .hero:before{background:radial-gradient(circle,#344c70 0,transparent 68%);opacity:.75}
+body.alt-world .eyebrow,body.alt-world .role-label,body.alt-world .hero-desc,body.alt-world .hero-meta{color:#b8c2d2}
+body.alt-world .notebook{background:linear-gradient(180deg,#e8efff,#b9c8e2);box-shadow:7px 8px 0 #060912,0 18px 35px #0007}
+body.alt-world .portrait-glow{background:radial-gradient(ellipse,#354a6a 0%,#202b40 46%,transparent 72%)}
+body.alt-world .pill-btn.light{color:#f5f0e8;border-color:#7688a7}
+body.alt-world .navlinks a{color:#c4cadd}
+body.alt-world .nav-cta{border-color:#d2d9e6;color:#f5f0e8}
+body.alt-world .section:not(.dark){background:#151a26;color:#f4eee4}
+body.alt-world .section:not(.dark) .section-intro{color:#b8c0ce}
+body.alt-world .section:not(.dark) .stack-item{background:#202a3c;color:#f4eee4;border-color:#46546b}
+body.alt-world .section:not(.dark) .achievement{border-color:#56647b;color:#d8deea}
+#portal-transition{position:fixed;inset:0;z-index:120;display:flex;pointer-events:none;visibility:hidden;background:#090b11}
+#portal-transition.active{visibility:visible}
+.portal-half{position:absolute;top:0;bottom:0;width:51%;background:linear-gradient(135deg,#222a3b,#080a10 60%,#3c2d27);border:1px solid #b99a6a66;transition:transform .85s cubic-bezier(.76,0,.24,1)}
+.portal-half.left{left:0;transform-origin:left center}
+.portal-half.right{right:0;transform-origin:right center}
+#portal-transition.active .portal-half.left{transform:perspective(1200px) rotateY(-100deg)}
+#portal-transition.active .portal-half.right{transform:perspective(1200px) rotateY(100deg)}
+.portal-caption{position:absolute;inset:0;display:grid;place-items:center;color:#f1e6d5;font:11px var(--mono);letter-spacing:.3em;text-transform:uppercase;opacity:0;transition:opacity .3s .2s}
+#portal-transition.active .portal-caption{opacity:1}
+@media(max-width:700px){#rope-control{right:3%;transform:scale(.78);transform-origin:top center}.rope-hint{font-size:7px}}
 </style>
 </head>
 <body>
-<div class="grain"></div>
+<div class="grain"></div><div id="portal-transition" aria-hidden="true"><div class="portal-half left"></div><div class="portal-half right"></div><div class="portal-caption">Entering another side of my world</div></div>
 <div id="intro"><div class="intro-inner"><div class="intro-name">Prakriti Jain · Personal Portfolio</div><div class="intro-stack"><div class="intro-pill">Prakriti Jain</div><div class="intro-pill">Software Development</div><div class="intro-pill">Python &amp; Backend Engineering</div><div class="intro-pill">AI / Machine Learning</div><div class="intro-pill">Full Stack Development</div><div class="intro-pill">Creative Technology</div></div><div class="intro-bottom"><div class="counter"><small>Opening up the work</small><span id="count">00</span></div><div class="intro-line"></div></div><div class="mono" style="text-align:right;color:#8f8478;margin-top:14px">Tap anywhere to enter ↗</div></div></div>
 <div id="site">
 <nav class="nav"><a class="brand" href="#top">PRAKRITI<span>.</span>JAIN</a><div class="navlinks"><a href="#about">About</a><a href="#doors">Explore</a><a href="#projects">Projects</a><a href="#experience">Experience</a></div><a class="nav-cta" href="mailto:prakritijain995@gmail.com">Let's talk ↗</a></nav>
 <main id="top">
-<section class="hero">
+<section class="hero"><div id="rope-control" role="button" tabindex="0" aria-label="Pull the rope to change the portfolio world"><span class="rope-line"></span><span class="rope-handle">↓</span><span class="rope-hint">PULL TO SHIFT THE WORLD</span></div>
 <div class="hero-copy"><div class="eyebrow mono">Software Developer · AI / ML Engineer</div><h1>Hi, I'm<br><em>Prakriti.</em></h1><div class="role-label">Currently building with</div><div class="notebook"><span id="role">Python Developer</span><i class="role-caret"></i></div><p class="hero-desc">I turn ideas into thoughtful software — from full-stack products and secure APIs to intelligent systems powered by AI.</p><div class="hero-actions"><a class="pill-btn" href="#projects">Explore my work <span>↗</span></a><a class="pill-btn light" href="mailto:prakritijain995@gmail.com">Hire me <span>→</span></a></div><div class="hero-meta"><span>Moradabad, India</span><span>Open to opportunities</span></div></div>
 <div class="portrait-stage"><div class="portrait-glow"></div><img class="portrait" src="https://github.com/prakriti-02.png" alt="Prakriti Jain portrait" onerror="this.style.display='none'"><div class="portrait-note">BUILDING WITH PURPOSE · 2026</div></div><div class="scroll-cue mono"><i></i> Scroll to explore ↓</div>
 </section>
 <section class="section dark" id="doors"><div class="section-head reveal"><div><div class="section-kicker mono">A little curiosity goes a long way · 01</div><h2>Magic happens<br><em>behind the doors.</em></h2></div><p class="section-intro">Pick a door. Each one opens a different part of my world — the things I build, the tools I use and the journey behind them.</p></div><div class="doors-grid">
-<a class="door-card reveal" href="#projects"><span class="door-num">01 / WORK</span><span class="door-shape"></span><span class="door-label">Software projects</span><span class="door-arrow">↗</span></a>
-<a class="door-card reveal" href="#experience"><span class="door-num">02 / JOURNEY</span><span class="door-shape"></span><span class="door-label">Experience</span><span class="door-arrow">↗</span></a>
-<a class="door-card reveal" href="#stack"><span class="door-num">03 / TOOLKIT</span><span class="door-shape"></span><span class="door-label">Tech stack</span><span class="door-arrow">↗</span></a>
-<a class="door-card reveal" href="#about"><span class="door-num">04 / STORY</span><span class="door-shape"></span><span class="door-label">About me</span><span class="door-arrow">↗</span></a>
-<a class="door-card reveal" href="#ability"><span class="door-num">05 / CARD</span><span class="door-shape"></span><span class="door-label">My ability card</span><span class="door-arrow">↗</span></a>
-<a class="door-card reveal" href="#contact"><span class="door-num">06 / HELLO</span><span class="door-shape"></span><span class="door-label">Contact</span><span class="door-arrow">↗</span></a>
+<a class="door-card reveal" href="#projects" data-door="projects"><span class="door-num">01 / WORK</span><span class="door-shape"></span><span class="door-label">Software projects</span><span class="door-arrow">↗</span></a>
+<a class="door-card reveal" href="#experience" data-door="experience"><span class="door-num">02 / JOURNEY</span><span class="door-shape"></span><span class="door-label">Experience</span><span class="door-arrow">↗</span></a>
+<a class="door-card reveal" href="#stack" data-door="stack"><span class="door-num">03 / TOOLKIT</span><span class="door-shape"></span><span class="door-label">Tech stack</span><span class="door-arrow">↗</span></a>
+<a class="door-card reveal" href="#about" data-door="about"><span class="door-num">04 / STORY</span><span class="door-shape"></span><span class="door-label">About me</span><span class="door-arrow">↗</span></a>
+<a class="door-card reveal" href="#ability" data-door="ability"><span class="door-num">05 / CARD</span><span class="door-shape"></span><span class="door-label">My ability card</span><span class="door-arrow">↗</span></a>
+<a class="door-card reveal" href="#contact" data-door="contact"><span class="door-num">06 / HELLO</span><span class="door-shape"></span><span class="door-label">Contact</span><span class="door-arrow">↗</span></a>
 </div></section>
 <section class="section dark" id="about"><div class="section-head reveal"><div><div class="section-kicker mono">A quick introduction · 02</div><h2>Curious mind.<br><em>Builder's heart.</em></h2></div></div><div class="about-grid"><div class="about-copy reveal"><p>I'm <strong>Prakriti Jain</strong>, a B.Tech student in Artificial Intelligence, Machine Learning &amp; Deep Learning at Teerthanker Mahaveer University.</p><p>My work sits at the intersection of <strong>software engineering and applied AI</strong>. I enjoy building complete products — designing interfaces, creating APIs, connecting databases and integrating intelligent models that solve real problems.</p><p>I've worked across internships, hackathons and independent projects, and I'm actively strengthening my engineering fundamentals through DSA in C++.</p></div><div class="stats reveal"><div class="stat"><b>03</b><span>Internship experiences</span></div><div class="stat"><b>05</b><span>Selected projects</span></div><div class="stat"><b>2027</b><span>Graduation target</span></div><div class="stat"><b>∞</b><span>Things to keep learning</span></div></div></div></section>
 <section class="section dark" id="projects"><div class="section-head reveal"><div><div class="section-kicker mono">Selected work · 03</div><h2>Things I've<br><em>made real.</em></h2></div><p class="section-intro">A selection of full-stack applications, AI-powered products and machine-learning systems.</p></div><div class="projects">
@@ -72,6 +102,18 @@ const intro=document.getElementById('intro'),site=document.getElementById('site'
 function enter(){intro.classList.add('hide');site.classList.add('ready');document.body.style.overflow='';}document.body.style.overflow='hidden';intro.addEventListener('click',enter,{once:true});setTimeout(enter,4200);
 const roles=['Python Developer','Full Stack Developer','AI / ML Engineer','Software Developer'];let ri=0;setInterval(()=>{ri=(ri+1)%roles.length;const el=document.getElementById('role');el.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(8px)'}],{duration:220}).onfinish=()=>{el.textContent=roles[ri];el.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'translateY(0)'}],{duration:280})}},2300);
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+/* Rope pull toggles the entire portfolio atmosphere */
+const ropeControl=document.getElementById('rope-control'),ropeHandle=ropeControl.querySelector('.rope-handle'),ropeLine=ropeControl.querySelector('.rope-line');let ropeStart=null,ropeOffset=0;
+function ropeMove(y){ropeOffset=Math.max(0,Math.min(115,y));ropeHandle.style.top=(168+ropeOffset)+'px';ropeLine.style.height=(180+ropeOffset)+'px';}
+function finishPull(){if(ropeOffset>48){document.body.classList.toggle('alt-world');ropeHandle.textContent=document.body.classList.contains('alt-world')?'✦':'↓';}ropeOffset=0;ropeMove(0);}
+ropeControl.addEventListener('pointerdown',e=>{ropeStart=e.clientY;ropeControl.setPointerCapture(e.pointerId)});
+ropeControl.addEventListener('pointermove',e=>{if(ropeStart!==null)ropeMove(e.clientY-ropeStart)});
+ropeControl.addEventListener('pointerup',()=>{if(ropeStart!==null){finishPull();ropeStart=null}});
+ropeControl.addEventListener('pointercancel',()=>{finishPull();ropeStart=null});
+ropeControl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();document.body.classList.toggle('alt-world')}});
+/* Door cards open a cinematic portal before revealing their destination */
+const portal=document.getElementById('portal-transition');document.querySelectorAll('[data-door]').forEach(door=>door.addEventListener('click',e=>{e.preventDefault();const target=door.dataset.door;portal.classList.add('active');setTimeout(()=>{document.getElementById(target)?.scrollIntoView({behavior:'instant'});},560);setTimeout(()=>portal.classList.remove('active'),1450)}));
+
 const card=document.getElementById('abilityCard');let dragging=false,flipped=false;function tilt(e){if(!card||dragging)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='rotateY('+(x*24+(flipped?180:0))+'deg) rotateX('+(-y*20)+'deg)'}card.addEventListener('pointermove',tilt);card.addEventListener('pointerleave',()=>{if(!dragging)card.style.transform='rotateY('+(flipped?180:0)+'deg)'});card.addEventListener('click',()=>{flipped=!flipped;card.style.transform='rotateY('+(flipped?180:0)+'deg) rotateX(0deg)'});
 </script>
 </body></html>
