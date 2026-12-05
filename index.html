@@ -57,10 +57,35 @@ body.alt-world .section:not(.dark) .achievement{border-color:#56647b;color:#d8de
 .portal-caption{position:absolute;inset:0;display:grid;place-items:center;color:#f1e6d5;font:11px var(--mono);letter-spacing:.3em;text-transform:uppercase;opacity:0;transition:opacity .3s .2s}
 #portal-transition.active .portal-caption{opacity:1}
 @media(max-width:700px){#rope-control{right:3%;transform:scale(.78);transform-origin:top center}.rope-hint{font-size:7px}}
+
+/* richer world shift + portal interior */
+body,body .hero,body .section,body .contact,body footer{transition:background-color .9s,color .9s}
+body.alt-world .section.dark{background:#0c111b;color:#eef2fa}
+body.alt-world .section.dark .about-copy p,body.alt-world .section.dark .project p,body.alt-world .section.dark .job p{color:#b6c2d4}
+body.alt-world .section.dark .project{background:#141d2c;border-color:#52617a}
+body.alt-world .section.dark .stat{background:linear-gradient(145deg,#23324a,#121a28);border-color:#52617a}
+body.alt-world .section.dark .door-card{filter:hue-rotate(18deg) saturate(1.2)}
+body.alt-world .contact,body.alt-world footer{background:#080d16}
+.door-card:focus-visible{outline:2px solid #d3a65d;outline-offset:5px}
+.door-card:before{transition:inset .7s,border-color .7s,box-shadow .7s}
+.door-card:hover:before{inset:7px 7px -4px;border-color:#f4d49a;box-shadow:0 0 35px #d6aa6944}
+.door-card .door-shape:after{content:"";position:absolute;inset:10px;background:radial-gradient(ellipse at 50% 75%,#e8c68b66,transparent 68%);opacity:0;transition:opacity .6s}
+.door-card:hover .door-shape:after{opacity:1}
+#portal-transition{perspective:1400px;overflow:hidden}
+.portal-core{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#293b5b 0%,#101724 32%,#080a10 72%);opacity:0;transform:scale(.65);transition:opacity .45s .22s,transform .8s .2s}
+#portal-transition.active .portal-core{opacity:1;transform:scale(1)}
+.portal-half{z-index:2;backface-visibility:hidden;box-shadow:0 0 40px #0009}
+.portal-ring{position:absolute;width:min(55vw,470px);aspect-ratio:1;border:1px solid #d9b77c99;border-radius:50%;box-shadow:0 0 35px #9bc4ff22,inset 0 0 35px #9bc4ff18}
+.ring-a{animation:portalSpin 9s linear infinite}
+.ring-b{width:min(40vw,330px);border-style:dashed;border-color:#b4c9e988;animation:portalSpin 13s linear infinite reverse}
+.portal-orb{width:min(24vw,190px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff5d8,#9fc1e9 18%,#415c8a 43%,#101724 72%);box-shadow:0 0 55px #8ebaff99,0 0 150px #5b86c966;animation:orbPulse 2.4s ease-in-out infinite}
+@keyframes portalSpin{to{transform:rotate(360deg)}}@keyframes orbPulse{50%{transform:scale(1.12);filter:brightness(1.35)}}
+.portal-caption{z-index:3;text-shadow:0 2px 20px #000;align-items:end;padding-bottom:12vh}
+@media(max-width:700px){.portal-ring{width:72vw}.ring-b{width:55vw}.portal-orb{width:34vw}}
 </style>
 </head>
 <body>
-<div class="grain"></div><div id="portal-transition" aria-hidden="true"><div class="portal-half left"></div><div class="portal-half right"></div><div class="portal-caption">Entering another side of my world</div></div>
+<div class="grain"></div><div id="portal-transition" aria-hidden="true"><div class="portal-half left"></div><div class="portal-half right"></div><div class="portal-core"><div class="portal-ring ring-a"></div><div class="portal-ring ring-b"></div><div class="portal-orb"></div><div class="portal-caption">Entering another side of my world</div></div></div>
 <div id="intro"><div class="intro-inner"><div class="intro-name">Prakriti Jain · Personal Portfolio</div><div class="intro-stack"><div class="intro-pill">Prakriti Jain</div><div class="intro-pill">Software Development</div><div class="intro-pill">Python &amp; Backend Engineering</div><div class="intro-pill">AI / Machine Learning</div><div class="intro-pill">Full Stack Development</div><div class="intro-pill">Creative Technology</div></div><div class="intro-bottom"><div class="counter"><small>Opening up the work</small><span id="count">00</span></div><div class="intro-line"></div></div><div class="mono" style="text-align:right;color:#8f8478;margin-top:14px">Tap anywhere to enter ↗</div></div></div>
 <div id="site">
 <nav class="nav"><a class="brand" href="#top">PRAKRITI<span>.</span>JAIN</a><div class="navlinks"><a href="#about">About</a><a href="#doors">Explore</a><a href="#projects">Projects</a><a href="#experience">Experience</a></div><a class="nav-cta" href="mailto:prakritijain995@gmail.com">Let's talk ↗</a></nav>
@@ -105,14 +130,14 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 /* Rope pull toggles the entire portfolio atmosphere */
 const ropeControl=document.getElementById('rope-control'),ropeHandle=ropeControl.querySelector('.rope-handle'),ropeLine=ropeControl.querySelector('.rope-line');let ropeStart=null,ropeOffset=0;
 function ropeMove(y){ropeOffset=Math.max(0,Math.min(115,y));ropeHandle.style.top=(168+ropeOffset)+'px';ropeLine.style.height=(180+ropeOffset)+'px';}
-function finishPull(){if(ropeOffset>48){document.body.classList.toggle('alt-world');ropeHandle.textContent=document.body.classList.contains('alt-world')?'✦':'↓';}ropeOffset=0;ropeMove(0);}
+function finishPull(){if(ropeOffset>48){document.body.classList.toggle('alt-world');ropeHandle.textContent=document.body.classList.contains('alt-world')?'✦':'↓';document.querySelector('.rope-hint').textContent=document.body.classList.contains('alt-world')?'PULL TO RETURN':'PULL TO SHIFT THE WORLD';}ropeOffset=0;ropeMove(0);}
 ropeControl.addEventListener('pointerdown',e=>{ropeStart=e.clientY;ropeControl.setPointerCapture(e.pointerId)});
 ropeControl.addEventListener('pointermove',e=>{if(ropeStart!==null)ropeMove(e.clientY-ropeStart)});
 ropeControl.addEventListener('pointerup',()=>{if(ropeStart!==null){finishPull();ropeStart=null}});
 ropeControl.addEventListener('pointercancel',()=>{finishPull();ropeStart=null});
 ropeControl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();document.body.classList.toggle('alt-world')}});
 /* Door cards open a cinematic portal before revealing their destination */
-const portal=document.getElementById('portal-transition');document.querySelectorAll('[data-door]').forEach(door=>door.addEventListener('click',e=>{e.preventDefault();const target=door.dataset.door;portal.classList.add('active');setTimeout(()=>{document.getElementById(target)?.scrollIntoView({behavior:'instant'});},560);setTimeout(()=>portal.classList.remove('active'),1450)}));
+const portal=document.getElementById('portal-transition'),portalCaption=portal.querySelector('.portal-caption');document.querySelectorAll('[data-door]').forEach(door=>door.addEventListener('click',e=>{e.preventDefault();const target=door.dataset.door;const label=door.querySelector('.door-label')?.textContent||'another section';portalCaption.textContent='Entering · '+label;portal.classList.add('active');setTimeout(()=>{document.getElementById(target)?.scrollIntoView({behavior:'instant',block:'start'});},760);setTimeout(()=>portal.classList.remove('active'),1750)}));
 
 const card=document.getElementById('abilityCard');let dragging=false,flipped=false;function tilt(e){if(!card||dragging)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='rotateY('+(x*24+(flipped?180:0))+'deg) rotateX('+(-y*20)+'deg)'}card.addEventListener('pointermove',tilt);card.addEventListener('pointerleave',()=>{if(!dragging)card.style.transform='rotateY('+(flipped?180:0)+'deg)'});card.addEventListener('click',()=>{flipped=!flipped;card.style.transform='rotateY('+(flipped?180:0)+'deg) rotateX(0deg)'});
 </script>
