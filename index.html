@@ -82,6 +82,33 @@ body.alt-world .contact,body.alt-world footer{background:#080d16}
 @keyframes portalSpin{to{transform:rotate(360deg)}}@keyframes orbPulse{50%{transform:scale(1.12);filter:brightness(1.35)}}
 .portal-caption{z-index:3;text-shadow:0 2px 20px #000;align-items:end;padding-bottom:12vh}
 @media(max-width:700px){.portal-ring{width:72vw}.ring-b{width:55vw}.portal-orb{width:34vw}}
+
+/* Final interaction polish: unmistakable full-site world shift */
+body.alt-world{background:#10131c!important;color:#eef2fa!important}
+body.alt-world .hero{background:radial-gradient(ellipse at 76% 38%,#263c5d 0%,#151d2b 48%,#10131c 78%)}
+body.alt-world .section.dark{background:#0b111d!important;color:#f0f3f9!important}
+body.alt-world .section:not(.dark){background:#151d2b!important;color:#f0f3f9!important}
+body.alt-world .contact,body.alt-world footer{background:#080d16!important;color:#e8edf7!important}
+body.alt-world .section:not(.dark) .section-kicker,
+body.alt-world .section:not(.dark) .section-intro{color:#b6c4d8!important}
+body.alt-world .section:not(.dark) .stack-item{background:#202d42!important;color:#f2f5fb!important;border-color:#536784!important}
+body.alt-world .section:not(.dark) .achievement{color:#dce5f4!important;border-color:#536784!important}
+body.alt-world .nav{color:#f3f5fb}
+body.alt-world .navlinks a{color:#c8d3e4}
+body.alt-world .brand span{color:#91b9ed}
+body.alt-world .nav-cta{border-color:#9aacc7;color:#f3f5fb}
+body.alt-world .hero h1 em{color:#c6d8f4}
+body.alt-world .notebook{color:#17243a}
+body.alt-world .portrait-note{color:#c2d2eb}
+#rope-control{z-index:30}
+#rope-control .rope-handle{transition:top .12s ease,filter .3s,box-shadow .3s}
+#rope-control:hover .rope-handle{filter:brightness(1.25);box-shadow:0 0 22px #d8b77c88,0 7px 16px #3b2b1d55}
+#rope-control:focus-visible{outline:2px solid #bd965f;outline-offset:6px;border-radius:20px}
+.door-card .door-shape{background:linear-gradient(110deg,#ffffff10,#ffffff02);backface-visibility:visible}
+.door-card:hover .door-shape{box-shadow:inset 0 0 0 7px #ffffff0c,0 15px 40px #0005,18px 0 28px #0007}
+#portal-transition.active .portal-caption{animation:captionIn .55s .18s both}
+@keyframes captionIn{from{opacity:0;letter-spacing:.65em;transform:translateY(12px)}to{opacity:1;letter-spacing:.3em;transform:translateY(0)}}
+
 </style>
 </head>
 <body>
@@ -127,15 +154,41 @@ const intro=document.getElementById('intro'),site=document.getElementById('site'
 function enter(){intro.classList.add('hide');site.classList.add('ready');document.body.style.overflow='';}document.body.style.overflow='hidden';intro.addEventListener('click',enter,{once:true});setTimeout(enter,4200);
 const roles=['Python Developer','Full Stack Developer','AI / ML Engineer','Software Developer'];let ri=0;setInterval(()=>{ri=(ri+1)%roles.length;const el=document.getElementById('role');el.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(8px)'}],{duration:220}).onfinish=()=>{el.textContent=roles[ri];el.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'translateY(0)'}],{duration:280})}},2300);
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-/* Rope pull toggles the entire portfolio atmosphere */
-const ropeControl=document.getElementById('rope-control'),ropeHandle=ropeControl.querySelector('.rope-handle'),ropeLine=ropeControl.querySelector('.rope-line');let ropeStart=null,ropeOffset=0;
-function ropeMove(y){ropeOffset=Math.max(0,Math.min(115,y));ropeHandle.style.top=(168+ropeOffset)+'px';ropeLine.style.height=(180+ropeOffset)+'px';}
-function finishPull(){if(ropeOffset>48){document.body.classList.toggle('alt-world');ropeHandle.textContent=document.body.classList.contains('alt-world')?'✦':'↓';document.querySelector('.rope-hint').textContent=document.body.classList.contains('alt-world')?'PULL TO RETURN':'PULL TO SHIFT THE WORLD';}ropeOffset=0;ropeMove(0);}
-ropeControl.addEventListener('pointerdown',e=>{ropeStart=e.clientY;ropeControl.setPointerCapture(e.pointerId)});
-ropeControl.addEventListener('pointermove',e=>{if(ropeStart!==null)ropeMove(e.clientY-ropeStart)});
-ropeControl.addEventListener('pointerup',()=>{if(ropeStart!==null){finishPull();ropeStart=null}});
-ropeControl.addEventListener('pointercancel',()=>{finishPull();ropeStart=null});
-ropeControl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();document.body.classList.toggle('alt-world')}});
+/* Rope interaction: drag down OR tap/click to switch the complete colour world */
+const ropeControl=document.getElementById('rope-control');
+const ropeHandle=ropeControl.querySelector('.rope-handle');
+const ropeLine=ropeControl.querySelector('.rope-line');
+const ropeHint=ropeControl.querySelector('.rope-hint');
+let ropeStart=null,ropeOffset=0,ropeDragged=false;
+function setWorld(){
+  const night=document.body.classList.toggle('alt-world');
+  ropeHandle.textContent=night?'✦':'↓';
+  ropeHint.textContent=night?'PULL TO RETURN':'PULL TO SHIFT THE WORLD';
+  ropeControl.setAttribute('aria-label',night?'Return to the warm portfolio theme':'Pull the rope to switch to the midnight portfolio theme');
+  document.querySelector('meta[name="theme-color"]').content=night?'#10131c':'#f3f0eb';
+  document.documentElement.style.colorScheme=night?'dark':'light';
+}
+function ropeMove(y){
+  ropeOffset=Math.max(0,Math.min(125,y));
+  ropeHandle.style.top=(168+ropeOffset)+'px';
+  ropeLine.style.height=(180+ropeOffset)+'px';
+}
+function finishPull(){
+  if(ropeOffset>42 || !ropeDragged) setWorld();
+  ropeOffset=0;ropeMove(0);ropeStart=null;
+}
+ropeControl.addEventListener('pointerdown',e=>{
+  e.preventDefault();ropeStart=e.clientY;ropeDragged=false;
+  if(ropeControl.setPointerCapture) ropeControl.setPointerCapture(e.pointerId);
+});
+ropeControl.addEventListener('pointermove',e=>{
+  if(ropeStart!==null){const distance=e.clientY-ropeStart;if(Math.abs(distance)>7)ropeDragged=true;ropeMove(distance);}
+});
+ropeControl.addEventListener('pointerup',()=>finishPull());
+ropeControl.addEventListener('pointercancel',()=>{ropeOffset=0;ropeMove(0);ropeStart=null;});
+ropeControl.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();setWorld();}
+});
 /* Door cards open a cinematic portal before revealing their destination */
 const portal=document.getElementById('portal-transition'),portalCaption=portal.querySelector('.portal-caption');document.querySelectorAll('[data-door]').forEach(door=>door.addEventListener('click',e=>{e.preventDefault();const target=door.dataset.door;const label=door.querySelector('.door-label')?.textContent||'another section';portalCaption.textContent='Entering · '+label;portal.classList.add('active');setTimeout(()=>{document.getElementById(target)?.scrollIntoView({behavior:'instant',block:'start'});},760);setTimeout(()=>portal.classList.remove('active'),1750)}));
 
