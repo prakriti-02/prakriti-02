@@ -143,16 +143,29 @@ body.alt-world .portrait-note{color:#c2d2eb}
 @media(max-width:600px){.portal-room-arch{width:66vw;height:52vh;min-width:0;min-height:250px}}
 @media(prefers-reduced-motion:reduce){.portal-room-arch,.portal-room-light{animation:none}}
 
+
+/* Mobile navigation drawer */
+.mobile-menu-toggle{display:none;background:#1b1917;color:#fff;border:1px solid #ffffff25;border-radius:50%;width:42px;height:42px;font-size:18px;align-items:center;justify-content:center}
+.mobile-menu{display:none}
+@media(max-width:850px){
+ .mobile-menu-toggle{display:flex}
+ .mobile-menu{position:absolute;top:62px;left:7vw;right:7vw;padding:12px;background:#15151a;border:1px solid #ffffff22;border-radius:14px;box-shadow:0 18px 55px #0005;z-index:30;flex-direction:column;gap:0}
+ .mobile-menu.open{display:flex}
+ .mobile-menu a{color:#f2eee7;padding:14px 12px;border-bottom:1px solid #ffffff17;font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase}
+ .mobile-menu a:last-child{border:0}
+ body.alt-world .mobile-menu-toggle{background:#d9e5f7;color:#111827}
+}
+
 </style>
 </head>
 <body>
 <div class="grain"></div><div id="portal-transition" aria-hidden="true"><div class="portal-half left"></div><div class="portal-half right"></div><div class="portal-core"><div class="portal-room-stars"></div><div class="portal-room-arch"><div class="portal-room-light"></div></div><div class="portal-room-floor"></div><div class="portal-caption">Entering another side of my world</div></div></div>
 <div id="intro"><div class="intro-inner"><div class="intro-name">Prakriti Jain · Personal Portfolio</div><div class="intro-stack"><div class="intro-pill">Prakriti Jain</div><div class="intro-pill">Software Development</div><div class="intro-pill">Python &amp; Backend Engineering</div><div class="intro-pill">AI / Machine Learning</div><div class="intro-pill">Full Stack Development</div><div class="intro-pill">Creative Technology</div></div><div class="intro-bottom"><div class="counter"><small>Opening up the work</small><span id="count">00</span></div><div class="intro-line"></div></div><div class="mono" style="text-align:right;color:#8f8478;margin-top:14px">Tap anywhere to enter ↗</div></div></div>
 <div id="site">
-<nav class="nav"><a class="brand" href="#top">PRAKRITI<span>.</span>JAIN</a><div class="navlinks"><a href="#about">About</a><a href="#doors">Explore</a><a href="#projects">Projects</a><a href="#experience">Experience</a></div><a class="nav-cta" href="mailto:prakritijain995@gmail.com">Let's talk ↗</a></nav>
+<nav class="nav"><a class="brand" href="#top">PRAKRITI<span>.</span>JAIN</a><div class="navlinks"><a href="#about">About</a><a href="#doors">Explore</a><a href="#projects">Projects</a><a href="#experience">Experience</a></div><a class="nav-cta" href="mailto:prakritijain02@gmail.com">Let's talk ↗</a><button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open navigation" aria-expanded="false">☰</button><div class="mobile-menu" id="mobileMenu"><a href="#about">About me ↗</a><a href="#doors">Explore doors ↗</a><a href="#projects">Projects ↗</a><a href="#experience">Experience ↗</a><a href="#stack">Tech stack ↗</a><a href="#contact">Contact ↗</a></div></nav>
 <main id="top">
 <section class="hero"><div id="rope-control" role="button" tabindex="0" aria-label="Pull the rope to change the portfolio world"><span class="rope-line"></span><span class="rope-handle">↓</span><span class="rope-hint">PULL TO SHIFT THE WORLD</span></div>
-<div class="hero-copy"><div class="eyebrow mono">Software Developer · AI / ML Engineer</div><h1>Hi, I'm<br><em>Prakriti.</em></h1><div class="role-label">Currently building with</div><div class="notebook"><span id="role">Python Developer</span><i class="role-caret"></i></div><p class="hero-desc">I turn ideas into thoughtful software — from full-stack products and secure APIs to intelligent systems powered by AI.</p><div class="hero-actions"><a class="pill-btn" href="#projects">Explore my work <span>↗</span></a><a class="pill-btn light" href="mailto:prakritijain995@gmail.com">Hire me <span>→</span></a></div><div class="hero-meta"><span>Moradabad, India</span><span>Open to opportunities</span></div></div>
+<div class="hero-copy"><div class="eyebrow mono">Software Developer · AI / ML Engineer</div><h1>Hi, I'm<br><em>Prakriti.</em></h1><div class="role-label">Currently building with</div><div class="notebook"><span id="role">Python Developer</span><i class="role-caret"></i></div><p class="hero-desc">I turn ideas into thoughtful software — from full-stack products and secure APIs to intelligent systems powered by AI.</p><div class="hero-actions"><a class="pill-btn" href="#projects">Explore my work <span>↗</span></a><a class="pill-btn light" href="mailto:prakritijain02@gmail.com">Hire me <span>→</span></a></div><div class="hero-meta"><span>Moradabad, India</span><span>Open to opportunities</span></div></div>
 <div class="portrait-stage"><div class="portrait-glow"></div><img class="portrait" src="https://github.com/prakriti-02.png" alt="Prakriti Jain portrait" onerror="this.style.display='none'"><div class="portrait-note">BUILDING WITH PURPOSE · 2026</div></div><div class="scroll-cue mono"><i></i> Scroll to explore ↓</div>
 </section>
 <section class="section dark" id="doors"><div class="section-head reveal"><div><div class="section-kicker mono">A little curiosity goes a long way · 01</div><h2>Magic happens<br><em>behind the doors.</em></h2></div><p class="section-intro">Pick a door. Each one opens a different part of my world — the things I build, the tools I use and the journey behind them.</p></div><div class="doors-grid">
@@ -181,9 +194,25 @@ body.alt-world .portrait-note{color:#c2d2eb}
 </div></section>
 <section class="section dark" id="ability"><div class="section-head reveal"><div><div class="section-kicker mono">A little game · 06</div><h2>My ability<br><em>card.</em></h2></div></div><div class="ability-wrap"><div class="ability-copy reveal"><p>A collectible-style snapshot of how I approach building software. Tilt the card with your cursor, drag it around, or tap to flip it.</p><p>Curiosity, persistence and a willingness to learn are the stats I keep investing in.</p><div class="ability-hint">HOVER TO TILT · DRAG TO ROTATE · TAP TO FLIP</div></div><div class="card-scene reveal"><div class="ability-card" id="abilityCard"><div class="card-face"><div class="card-inner"><div class="card-title">Prakriti Jain</div><div class="card-photo"><img src="https://github.com/prakriti-02.png" alt="Prakriti Jain"></div><div class="card-stats"><div class="card-stat"><span>Software Development</span><b>90</b></div><div class="card-stat"><span>AI / Machine Learning</span><b>88</b></div><div class="card-stat"><span>Problem Solving</span><b>86</b></div><div class="card-stat"><span>Adaptability</span><b>95</b></div></div><div class="card-footer">PYTHON · FULL STACK · AI / ML</div></div></div></div></div></div></section>
 <section class="section"><div class="section-head reveal"><div><div class="section-kicker mono">Beyond the code · 07</div><h2>Milestones &amp;<br><em>recognition.</em></h2></div></div><div class="achievements reveal"><span class="achievement">HackShift Hackathon — IIIT Delhi</span><span class="achievement">Smart India Hackathon — Volunteer</span><span class="achievement">Trie &amp; DSA — DevTown</span><span class="achievement">Generative AI Studio — Google Cloud</span><span class="achievement">Intro to ML — IIT Kharagpur (NPTEL)</span><span class="achievement">GenAI Data Analytics — Forage</span><span class="achievement">ReactJS — Cuvette Tech</span><span class="achievement">AI Tools &amp; ChatGPT — Be10X</span><span class="achievement">World Students’ Day Quiz — MYBharat</span></div></section>
-<section class="contact" id="contact"><div class="mono" style="color:#b69a77">Have a project in mind? · 08</div><h2>Let's make<br><em>something matter.</em></h2><a class="pill-btn" href="mailto:prakritijain995@gmail.com">prakritijain995@gmail.com <span>↗</span></a><div class="contact-bottom"><span>OPEN TO SOFTWARE · PYTHON · FULL STACK ROLES</span><span><a href="https://github.com/prakriti-02" target="_blank" rel="noreferrer">GITHUB ↗</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/prakriti-jain-675b21291/" target="_blank" rel="noreferrer">LINKEDIN ↗</a> &nbsp;·&nbsp; <a href="https://leetcode.com/u/Prakriti_jain02/" target="_blank" rel="noreferrer">LEETCODE ↗</a></span></div></section>
+<section class="contact" id="contact"><div class="mono" style="color:#b69a77">Have a project in mind? · 08</div><h2>Let's make<br><em>something matter.</em></h2><a class="pill-btn" href="mailto:prakritijain02@gmail.com">prakritijain02@gmail.com <span>↗</span></a><div class="contact-bottom"><span>OPEN TO SOFTWARE · PYTHON · FULL STACK ROLES</span><span><a href="https://github.com/prakriti-02" target="_blank" rel="noreferrer">GITHUB ↗</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/prakriti-jain-675b21291/" target="_blank" rel="noreferrer">LINKEDIN ↗</a> &nbsp;·&nbsp; <a href="https://leetcode.com/u/Prakriti_jain02/" target="_blank" rel="noreferrer">LEETCODE ↗</a></span></div></section>
 </main><footer><span>© 2026 PRAKRITI JAIN</span><span>DESIGNED TO BE EXPLORED ↗</span></footer></div>
 <script>
+
+/* Accessible compact navigation on touch devices */
+const mobileToggle=document.getElementById('mobileMenuToggle');
+const mobileMenu=document.getElementById('mobileMenu');
+mobileToggle.addEventListener('click',()=>{
+ const open=mobileMenu.classList.toggle('open');
+ mobileToggle.setAttribute('aria-expanded',String(open));
+ mobileToggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+ mobileToggle.textContent=open?'×':'☰';
+});
+mobileMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+ mobileMenu.classList.remove('open');mobileToggle.setAttribute('aria-expanded','false');
+ mobileToggle.setAttribute('aria-label','Open navigation');mobileToggle.textContent='☰';
+}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){mobileMenu.classList.remove('open');mobileToggle.setAttribute('aria-expanded','false');mobileToggle.textContent='☰';}});
+
 const intro=document.getElementById('intro'),site=document.getElementById('site'),count=document.getElementById('count');let n=0;const ticker=setInterval(()=>{n=Math.min(100,n+4);count.textContent=String(n).padStart(2,'0');if(n===100)clearInterval(ticker)},38);
 function enter(){intro.classList.add('hide');site.classList.add('ready');document.body.style.overflow='';}document.body.style.overflow='hidden';intro.addEventListener('click',enter,{once:true});setTimeout(enter,4200);
 const roles=['Python Developer','Full Stack Developer','AI / ML Engineer','Software Developer'];let ri=0;setInterval(()=>{ri=(ri+1)%roles.length;const el=document.getElementById('role');el.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(8px)'}],{duration:220}).onfinish=()=>{el.textContent=roles[ri];el.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'translateY(0)'}],{duration:280})}},2300);
