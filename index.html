@@ -156,6 +156,31 @@ body.alt-world .portrait-note{color:#c2d2eb}
  body.alt-world .mobile-menu-toggle{background:#d9e5f7;color:#111827}
 }
 
+
+/* Final interaction polish: real hinged door feel + illuminated room reveal */
+.door-card{transform-style:preserve-3d;will-change:transform}
+.door-card:focus-visible{outline:2px solid #e2bd83;outline-offset:5px}
+.door-card .door-shape{background:linear-gradient(100deg,#ffffff12,#ffffff03 48%,#00000022);box-shadow:inset 0 0 0 7px #ffffff0c,0 18px 45px #0007}
+.door-card:before{transition:box-shadow .7s,background .7s}
+.door-card:after{transition:opacity .7s}
+.door-card:hover:before,.door-card.door-opening:before{box-shadow:0 0 35px #e9c58b33,inset 0 0 35px #f2d5a522}
+.door-card:hover:after,.door-card.door-opening:after{opacity:.68}
+.door-card.door-opening .door-shape{transform:perspective(900px) rotateY(-112deg);box-shadow:0 0 65px #f0c98a55}
+.door-card.door-opening{transform:translateY(-8px) scale(1.015)}
+#portal-transition{perspective:1800px;overflow:hidden}
+.portal-half{backface-visibility:hidden;box-shadow:0 0 80px #0009}
+#portal-transition .portal-core{z-index:2;position:absolute;inset:0;opacity:0;transform:scale(.82);transition:opacity .55s .25s,transform .8s cubic-bezier(.2,.8,.2,1);pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#c9a779 0%,#594b40 22%,#171a23 66%,#080a10 100%)}
+#portal-transition.active .portal-core{opacity:1;transform:scale(1)}
+.portal-room-stars{position:absolute;inset:0;background-image:radial-gradient(#fff9 1px,transparent 1.5px),radial-gradient(#eacb9b99 1px,transparent 1.5px);background-size:67px 67px,113px 113px;background-position:0 0,31px 19px;opacity:.45;animation:roomDrift 12s linear infinite}
+.portal-room-arch{position:absolute;width:min(38vw,430px);height:75vh;left:50%;top:54%;transform:translate(-50%,-50%);border:2px solid #f2d4a7aa;border-bottom:0;border-radius:240px 240px 0 0;box-shadow:0 0 65px #f1c78a55,inset 0 0 70px #e9c48c22}
+.portal-room-light{position:absolute;inset:12px 12px 0;border-radius:220px 220px 0 0;background:radial-gradient(ellipse at 50% 30%,#f7dfb5aa,transparent 66%)}
+.portal-room-floor{position:absolute;left:0;right:0;bottom:-10%;height:35%;background:linear-gradient(180deg,#b18d6240,#080a10);transform:perspective(500px) rotateX(45deg);transform-origin:top}
+#portal-transition .portal-caption{z-index:4;opacity:0;transition:opacity .35s .45s;text-shadow:0 2px 18px #000}
+#portal-transition.active .portal-caption{opacity:1}
+@keyframes roomDrift{to{background-position:67px 67px,144px 86px}}
+@media(max-width:700px){.portal-room-arch{width:68vw;height:60vh}.door-card.door-opening{transform:scale(1.01)}}
+@media(prefers-reduced-motion:reduce){.portal-room-stars{animation:none}}
+
 </style>
 </head>
 <body>
@@ -252,8 +277,36 @@ ropeControl.addEventListener('pointercancel',()=>{ropeOffset=0;ropeMove(0);ropeS
 ropeControl.addEventListener('keydown',e=>{
   if(e.key==='Enter'||e.key===' '){e.preventDefault();setWorld();}
 });
-/* Door cards open a cinematic portal before revealing their destination */
-const portal=document.getElementById('portal-transition'),portalCaption=portal.querySelector('.portal-caption');document.querySelectorAll('[data-door]').forEach(door=>door.addEventListener('click',e=>{e.preventDefault();const target=door.dataset.door;const label=door.querySelector('.door-label')?.textContent||'another section';portalCaption.textContent='Entering · '+label;portal.classList.add('active');setTimeout(()=>{document.getElementById(target)?.scrollIntoView({behavior:'instant',block:'start'});},760);setTimeout(()=>portal.classList.remove('active'),1750)}));
+/* Cinematic door interaction: hinge opens, warm interior appears, then the chosen room is revealed */
+const portal=document.getElementById('portal-transition');
+const portalCaption=portal.querySelector('.portal-caption');
+let doorBusy=false;
+document.querySelectorAll('[data-door]').forEach((door,index)=>{
+  door.addEventListener('click',e=>{
+    e.preventDefault();
+    if(doorBusy)return;
+    doorBusy=true;
+    const target=door.dataset.door;
+    const label=door.querySelector('.door-label')?.textContent||'another section';
+    document.querySelectorAll('[data-door]').forEach(d=>d.classList.remove('door-opening'));
+    door.classList.add('door-opening');
+    portalCaption.textContent='Entering · '+label;
+    portal.classList.add('active');
+    portal.setAttribute('aria-hidden','false');
+    document.body.classList.add('portal-moving');
+    window.setTimeout(()=>{
+      const destination=document.getElementById(target);
+      if(destination) destination.scrollIntoView({behavior:'smooth',block:'start'});
+    },920);
+    window.setTimeout(()=>{
+      portal.classList.remove('active');
+      portal.setAttribute('aria-hidden','true');
+      document.body.classList.remove('portal-moving');
+      door.classList.remove('door-opening');
+      doorBusy=false;
+    },1900);
+  });
+});
 
 const card=document.getElementById('abilityCard');let dragging=false,flipped=false;function tilt(e){if(!card||dragging)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='rotateY('+(x*24+(flipped?180:0))+'deg) rotateX('+(-y*20)+'deg)'}card.addEventListener('pointermove',tilt);card.addEventListener('pointerleave',()=>{if(!dragging)card.style.transform='rotateY('+(flipped?180:0)+'deg)'});card.addEventListener('click',()=>{flipped=!flipped;card.style.transform='rotateY('+(flipped?180:0)+'deg) rotateX(0deg)'});
 </script>
